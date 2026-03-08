@@ -166,7 +166,7 @@
                     "name": "constant.numeric.ass"
                 },
                 {
-                    "match": "[^,\r\n]+",
+                    "match": "[^,\r\n\\\\{]+",
                     "name": "string.literal.ass"
                 }
             ]
@@ -176,7 +176,7 @@
                 {
                     "name": "support.type.primitive.ass",
                     "begin": "\\{",
-                    "end": "\\}",
+                    "end": "\\}|$",
                     "patterns": [
                         {
                             "include": "#functions"
@@ -196,7 +196,7 @@
                     }
                 },
                 {
-                    "match": "(\\\\)(1a|2a|3a|4a|1c|2c|3c|4c)(\\&.*\\&)",
+                    "match": "(\\\\)(1a|2a|3a|4a|1c|2c|3c|4c|c|alpha)(\\&.*?\\&)",
                     "captures": {
                         "3": {
                             "name": "support.function.color.ass"
@@ -204,7 +204,7 @@
                     }
                 },
                 {
-                    "match": "(\\\\)(fn|r)([^{}]+)",
+                    "match": "(\\\\)(fn|r)([^{}\\\\]*)",
                     "captures": {
                         "3": {
                             "name": "string.literal.ass"
